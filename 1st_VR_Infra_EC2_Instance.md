@@ -172,7 +172,7 @@ sftpでGitからExportしたアプリをアップロードしておくこと
 
 # アクセスしてみましょう！
 
-シングルVRバージョンのサイト：[Single-VR](ec2-54-199-149-36.ap-northeast-1.compute.amazonaws.com/single/index.html)
+シングルVRバージョンのサイト：[Single-VR](https://ec2-54-199-149-36.ap-northeast-1.compute.amazonaws.com/single/index.html)
 
 おわり
 
