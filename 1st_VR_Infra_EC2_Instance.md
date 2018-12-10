@@ -16,7 +16,6 @@ t2.micro  (可変 ECU, 1 vCPU, 2.5 GHz, Intel Xeon Family, 1 GiB メモリ, EBS 
 アプデと必要ツールインストールと時間合せ
 
 	# yum update -y
-	# yum install nginx
 	# yum install unzip -y
 	# timedatectl set-timezone Asia/Tokyo
 	# timedatectl status
@@ -47,7 +46,7 @@ catで作っても良いですよ！！
 	# cat <<EOF > /etc/yum.repos.d/nginx.repo
 	[nginx]
 	name=nginx repo
-	baseurl=http://nginx.org/packages/centos/7/$basearch/
+	baseurl=http://nginx.org/packages/centos/7/$basearch/　←ここ$から後ろが入力できん！！
 	gpgcheck=0
 	enabled=1
 	EOF
@@ -132,6 +131,7 @@ worker_processesの下辺りにLoad Moduleを追記
 	# openssl ec -in tmpeckey.pem -out eckey.pem
 	# rm -rf eckey.ecparam tmpeckey.pem
 	# chmod 400 eckey.pem eccert.pem
+	# mkdir /etc/nginx/key/
 	# cp -rfp /work/eccert.pem /etc/nginx/key/
 	# cp -rfp /work/eckey.pem /etc/nginx/key/
 	
@@ -157,6 +157,9 @@ viで編集
 	# nginx -t -c /etc/nginx/nginx.conf
 	# nginx -s reload
 
+### TOPページを雑に変更
+
+	# echo "Now Downloding...." > /usr/share/nginx/html/index.html
 
 # コンテンツの展開
 
