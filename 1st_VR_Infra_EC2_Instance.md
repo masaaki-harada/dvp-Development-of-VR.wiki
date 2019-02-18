@@ -41,16 +41,14 @@ catで作っても良いですよ！！
 2.catコマンドEOFで作る場合
 
 ターミナルで次をコピペ
-
 	
-	# cat <<EOF > /etc/yum.repos.d/nginx.repo
+	cat << 'EOF' >/etc/yum.repos.d/nginx.repo
 	[nginx]
 	name=nginx repo
-	baseurl=http://nginx.org/packages/centos/7/$basearch/　←ここ$から後ろが入力できん！！
+	baseurl=http://nginx.org/packages/centos/7/$basearch/
 	gpgcheck=0
 	enabled=1
 	EOF
-	
 
 ## Nginx インスコ
 
@@ -84,6 +82,9 @@ worker_processesの下辺りにLoad Moduleを追記
 
 2.`sample`です
 
+本項目もcatで作成するサンプル。
+
+	cat << 'EOF' >/etc/nginx/nginx.conf
 	user  nginx;
 	worker_processes  1;
 	
@@ -117,7 +118,7 @@ worker_processesの下辺りにLoad Moduleを追記
 	
 	    include /etc/nginx/conf.d/*.conf;
 	}
-	
+	EOF
 
 ### SSL設定
 
